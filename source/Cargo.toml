@@ -1,0 +1,14 @@
+[package]
+name = "pad_lights"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "pad_lights"
+crate-type = ["cdylib"]
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = true
+strip = true
