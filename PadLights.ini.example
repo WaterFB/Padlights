@@ -1,0 +1,38 @@
+# PadLights.ini - optional settings for PadLights.dll
+# Put this file next to PadLights.dll (in the "mods" folder) and edit it.
+# Without this file the mod works with the built-in GameSir pads and picks
+# the game's light-bar colour automatically.
+
+[settings]
+# Which controller to use when more than one supported pad is connected.
+# auto = first supported pad found. Or pin one: device=3537:100E
+device=auto
+
+# Fixed colour (RRGGBB) for testing or for a steady light. Leave commented
+# to follow the game's light-bar colour.
+# colour=FF0000
+
+
+# --- Adding a pad that is not built in -------------------------------------
+# Copy this section, rename it (the part after "pad."), and fill in the values.
+# You need a USB capture of the vendor's own app changing the colour of your
+# pad, then put those packets into init= and update=.
+#
+# Placeholders inside a template:
+#   {r} {g} {b}  red, green, blue 0-255
+#   {h}          hue 0-255
+#   {s} {v}      saturation and value 0-100
+# Every other token is one hex byte. Write the full packet as the capture
+# shows it, including the first report-ID byte (use 00 for pads without
+# report IDs). Packets are zero-padded to the pad's report length, or to
+# "length" below when set. Use several init= or update= lines to send several
+# packets; "gap_ms" is the time between them.
+#
+# [pad.mycontroller]
+# name=My Controller
+# vid=1234
+# pid=5678
+# usage_page=FF00
+# gap_ms=30
+# init=02 FF 00 00
+# update=02 FF {r} {g} {b}
